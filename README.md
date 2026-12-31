@@ -124,15 +124,6 @@ python loadtown.py
 
 This prints the boolean result of `torch.cuda.is_available()`. It does not test the CARLA connection or the model checkpoints.
 
-## Outputs and checked-in training artifacts
-
-- **Rollout archives:** `carla_data_all/rollout_*.npz` contain `observations` and `actions` values written by the data collector. Their precise downstream loading/training schema is not defined elsewhere in this repository.
-- **Rollout metadata:** `carla_data_all/rollouts_metadata.npz` is written after the collection loop and records summaries for rollouts that completed and were saved.
-- **Model checkpoints:** `trained/vae.pth` and `trained/mdn.pth` are loaded as PyTorch state dictionaries by `cma2.py`.
-- **Policy checkpoints and reward curves:** `trained/policy/` currently contains `best_policy.pth`, generation 5 and generation 10 policy files, and reward plots/arrays for those generations. These files show saved intermediate artifacts; the repository does not include a final policy checkpoint or a written evaluation report.
-
-The training script may overwrite policy files when run. Back up any results you want to keep before starting another run.
-
 ## Current limitations and refactoring candidates
 
 These are observations from the current source, not changes made as part of this documentation update:
@@ -146,4 +137,3 @@ These are observations from the current source, not changes made as part of this
 7. **Make rollout timing and data alignment explicit.** The collector's comment says 5 FPS while its configured timestep is 1/3 second. It also appends images and controls in a sensor callback and logs callback timeouts; documenting or validating frame/action pairing and the saved NumPy dtypes would make generated data more reliable for future training.
 8. **Add reproducible environment documentation.** There is no dependency manifest, CARLA/Python version record, VAE/MDN training code, or checkpoint provenance. Recording these would make it easier to reproduce results and determine which model assets match which code.
 
-No application code has been refactored. These items are suggestions for a follow-up decision.
